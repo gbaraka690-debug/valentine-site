@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Prisma 💫</title>
+<style>
+body{
+  margin:0;
+  background:black;
+  overflow:hidden;
+  font-family: Arial, sans-serif;
+  color:white;
+  text-align:center;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+.glow{
+  color:#ff66cc;
+  text-shadow:0 0 10px #ff66cc,0 0 20px #ff1493;
+}
+
+button{
+  padding:15px 30px;
+  font-size:18px;
+  border-radius:30px;
+  border:none;
+  margin:15px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4da6;
+  color:white;
+}
+
+#no{
+  background:#555;
+  color:white;
+  position:relative;
+}
+
+#intro{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+#poemSection{
+  display:none;
+  padding:40px;
+  max-width:700px;
+  margin:auto;
+  font-size:1.3em;
+  line-height:1.8em;
+}
+
+.hiddenMessage{
+  display:none;
+  position:fixed;
+  top:40%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(0,0,0,0.9);
+  padding:30px;
+  border:1px solid #ff66cc;
+  border-radius:15px;
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="intro">
+  <h1>Some stories begin with a spark...</h1>
+  <h1>And some begin with <span class="glow">Prisma</span>. ✨</h1>
+  <h1><span class="glow">Prisma</span>, will you be my Valentine? 💫</h1>
+  <button id="yes" onclick="startCelebration()">Yes 💖</button>
+  <button id="no" onmouseover="moveNo()">No 😏</button>
+</div>
+
+<div id="poemSection">
+  <h2>✨ A Moment Written in the Stars ✨</h2>
+  <p id="typedPoem"></p>
+  <h3>📸 If this made you smile…</h3>
+  <p>Take a screenshot and send it to Baraka.</p>
+</div>
+
+<div class="hiddenMessage" id="secretBox">
+  <h2>🌌 Secret Constellation Unlocked</h2>
+  <p>Prisma…<br>
+  Even the hidden stars agree.<br>
+  Baraka chose you.</p>
+</div>
+
+<script>
+// STAR BACKGROUND
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<200;i++){
+  stars.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5
+  });
+}
+
+// HEART CONSTELLATION
+const heartPoints=[
+  {x:canvas.width/2,y:200},
+  {x:canvas.width/2-30,y:170},
+  {x:canvas.width/2-60,y:190},
+  {x:canvas.width/2-40,y:230},
+  {x:canvas.width/2,y:260},
+  {x:canvas.width/2+40,y:230},
+  {x:canvas.width/2+60,y:190},
+  {x:canvas.width/2+30,y:170}
+];
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  // Draw heart constellation
+  ctx.strokeStyle="#ff66cc";
+  ctx.beginPath();
+  heartPoints.forEach((p,i)=>{
+    if(i===0) ctx.moveTo(p.x,p.y);
+    else ctx.lineTo(p.x,p.y);
+  });
+  ctx.closePath();
+  ctx.stroke();
+
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// Move No button
+function moveNo(){
+  const btn=document.getElementById("no");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*window.innerWidth+"px";
+  btn.style.top=Math.random()*window.innerHeight+"px";
+}
+
+// Typing animation
+const poemText = `
+The stars were quiet tonight,
+like they knew something was about to change.
+
+And then you said yes.
+
+Suddenly the sky felt closer,
+the universe leaned in,
+and somewhere between chance and destiny…
+I found you.
+
+Prisma,
+if love were light,
+you’d be the brightest thing in my galaxy.
+
+And maybe one day,
+when someone asks how this story began,
+we’ll smile and say —
+it started with a question,
+and a little courage from Baraka.
+`;
+
+let i=0;
+function typeWriter(){
+  if(i<poemText.length){
+    document.getElementById("typedPoem").innerHTML += poemText.charAt(i);
+    i++;
+    setTimeout(typeWriter,30);
+  }
+}
+
+function startCelebration(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("poemSection").style.display="block";
+  typeWriter();
+}
+
+// SECRET TAP MESSAGE
+let tapCount=0;
+document.body.addEventListener("click",()=>{
+  tapCount++;
+  if(tapCount===5){
+    document.getElementById("secretBox").style.display="block";
+  }
+});
+</script>
+
+</body>
+  </html>
